@@ -1,81 +1,57 @@
-1. The system now supports subroutines within automations.  A subroutine is functionally the same as using the "execute automation" action with "wait to complete" enabled.  The main differences are that subroutines have defined inputs and outputs, and when viewing the graphical automation history clicking the "execute subroutine" action will open up a window to drill into the subroutine's processing of the transaction.  Also, when a parent automation invokes a subroutine, the subroutine executes immediately with no consideration for concurrency.  Multiple automations that invoke the same subroutine at the same time will result in multiple copies of the subroutine executing at the same time.  A new catalog of subroutines appears on the left side of the automation builder screen.  Click the "create a subroutine" button at its top to start a new subroutine.  The empty subroutine will consist of a "subroutine input" trigger and a "subroutine output" action.  For both of these, edit their settings to configure their fields.  Subroutines can contain any logic, including nested subroutines, snooze actions, and human interaction actions.  Use the "System" app's "execute subroutine" action to invoke a saved subroutine.  Right click on subroutines in their catalog to access operations that can be performed upon subroutines.
+1. The "extract phone number" action now runs much faster in automations due to using a native Java library instead of JavaScript.
 
-2. The countdown timers for polling automations in the dashboard and history screens are now more accurate.
+2. The automation versions popover now includes copy icons to copy the version description text to the system clipboard.
 
-3. When the "eye" icon of a mapped action field is clicked, the mapped action is now highlighted in the list.
+3. Fixed an issue where tooltips would sometimes be left onscreen after closing the action settings dialog in the automation editor.
 
-4. When an automation is imported or deployed, its concurrency limit and other attributes that were present in the export are now loaded.
+4. In the automation editor's dashboard, if a search is performed and then the refresh button is clicked and no automations are found, the search query field now remains visible.
 
-5. The Account Data screen can now be sorted by date.  Click the column title to change the sort direction.
+5. As an anti-flood measure, fatal alerts to the sysadmin (typically sent via SMS) are now limited to once per 10 minutes.
 
-6. The "Dump account data" option in the automation editor's dashboard gear menus under "Processing" has been moved to the dashboard's right click context menu, where the "Manage account data" menu option is located.
+6. Fixed an issue that could cause webhooks to not be delivered to a new account.
 
-7. The "Dump automation data" option in the automation editor's dashboard gear menus under "Processing" has been renamed to "Dump stored data", to mirror the "Inspect stored data" option.
+7. The automation editor's dashboard has a new Group menu option to revert all selected automation back to their previous version. The menu option only appears for accounts having the "Deploy Automations" permission. Automation names are not versioned.
 
-8. The "Manage Account Data" and automation "Stored Data" screens have been both similarly redesigned so that the data can be sorted by date by clicking on the column header. Also, all columns can now be searched together via query fields at the top of each column.
+8. Fixed a null pointer error that could occur when transactions were retried.
 
-9. Due to ActiveMQ consuming too much RAM, Hazelcast message queues are now being used instead.  A hidden system config flag is currently in place to switch between Hazelcast and ActiveMQ.  At some point ActiveMQ will be removed from the system if Hazelcast proves to be a better option.  Message queues are used to receive and route inbound webhooks for instant triggers.
+9. Accounts can now be configured to use multi-factor authentication via the Manage Account menu item. When first enabled, the user will need to scan a QR code into Google Authenticator or another TOTP app on their phone and enter the displayed one-time code. Thereafter, the one-time code displayed by their TOTP app will need to be entered whenever they sign in to their account.
 
-10. Hazelcast is upgraded to its latest v5.0 release.  As a result, its management console embedded into the Admin Console provides much improved functionality.
+10. Fixed an issue where internal message queues that route webhooks would continually duplicate any unprocessed webhooks at the scheduled time the system checks for unprocessed webhooks in the database, by default at the bottom of every hour. The duplication had a side effect of slowing down the processing of webhooks when large numbers of unprocessed webhooks existed in the database.
 
-11. The system now has multilevel alert message mapping functionality.  Alert messages can be matched by regular expressions and replaced with alternate text.  The regex mappings can be defined at three levels in the system.  The lowest level is on individual automation triggers and actions via their right-click context menus.  Automation-level mappings are defined via their gear icons in the dashboard, under Processing -> Alert handling -> Alert mappings.  System-level mappings are defined in a new Alert Mappings screen.  The same UI is used to define mappings in all three places in the system.  See the provided help text in the screens for more information about this functionality.
+11. Fixed an issue where the browser would sometimes prompt to store a password when the UI loaded and the account was already signed in.
 
-12. The system now includes the latest version of the Amazon AWS Java SDK for Java, v1.12.85.
+12. When an automation having an instant trigger is reset, the system's internal in-memory queue of received webhooks is now cleared.
 
-13. Fixed an issue where the assembly editor would restore the previous session of saved tabs before the user responded to the dialog asking them to restore the session or not.
+13. The performance of publishing automations from a dev server to a production server has been greatly improved. A test case that originally took over 20 minutes to complete now takes less than 3 minutes.
 
-14. Modified the recently added JSON parser so it throws exceptions when parsing invalid JSON, rather than converting the malformed JSON into valid JSON.
+14. The performance of deploying automations that contain subroutines has been greatly improved.  A test case that originally took over 4 minutes to complete now takes 20 seconds.
 
-15. Fixed the Transform Date "modify and reformat date time" action so that when a Unix epoch time is input and the "timezone offset seconds" is set to either ACCOUNT or ACCOUNT_UTC the offset is now applied.
+15. Fixed an issue where in the automation dashboard if the checkbox to select all automations was checked when lots of automations existed, the checkboxes would briefly appear blue before switching to the checked state.
 
-16. Automation history can now be searched to find executed action step numbers within conditionals, allowing data to be searched by its processing path through automations having conditional logic.  Enter the action step number in the query field, without the leading "#".  Searching by executed action step numbers is only supported for newly processed data going forward.
+16. Fixed a java.lang.IllegalAccessError exception that could occur in the Data Streams - Join Nodes module when running on the server.
 
-17. The automation history screens have a new dropdown filter option to view successes and errors together.
+17. Fixed a UI issue that would cause tooltips to not appear in some cases.
 
-18. The automation history screens now show total counts of matching executions and data rows at the bottom of the screen.
+18. The admin console now has a screen to manage the license key and view its provided functionality and allotments.
 
-19. In the automation builder, if one or more items are selected the right-click context menu will now show "disable selected items" or "enable selected items" based on the enabled/disabled state of the first selected item.
+19. The assembly version comparison dialog for code changes within inline JSP/PHP code is now themed when the browser is in dark mode.
 
-20. The 3rd-party ACE editor has been upgraded to its latest version.  This editor is primarily used for editing inline JSP/PHP code in assemblies.
+20. Improved UI horzizontal and vertical splitter controls so they more reliably unhighlight when the mouse pointer moves away from them.
 
-21. The mouseover Input/Output data viewer popovers in the graphical automation history now use the code editor to view the data, primarily so that the data can now be searched.
+21. The task history dialog's bar chart now has colored bars when in dark mode, to make the bars more visible.
 
-22. Automation logs no longer write the top-level assembly name with each line of output generated by modules.  Also, actions no longer dump the trigger data row being processed.  Instead, inspect the output of the trigger to view the data row being processed by actions.  These changes were made in order to reduce log storage space and associated costs.
+22. The automation editor's top right menu labels now respond to the mouse accurately in their highlighting, to avoid multiple items being highlighted when the mouse is moved quickly.
 
-23. The 3rd-party ChartJS library has been upgraded to its latest version.  This library is used to render the task history bar chart in the automation editor dashboard.
+23. After saving a subroutine in the automation editor, the subroutine catalog is now displayed instead of an empty diagram.
 
-24. A group of action items can now be copy-pasted in the automation editor.  Right click on an action item and choose the "Select this and all items below" option.  Then right-click on the editor's background and choose the "copy selected items" option.  Then click a "+" icon destination and choose the "paste items" option.  The copied items can also be pasted into other automations and subroutines.
+24. The admin console's work queue screen now filters executing automations to the selected tenant, when the "all tenants" checkbox at the top of the screen is unchecked.
 
-25. Automation conditional and assembly editor conditions for the "equals" and "not equals" operators now attempt to perform a numeric comparison rather than only a string comparison.  This fixes situations such as when "0" was not considered equal to "0.0".
+25. The Reset MD5 Hash Automations button has been removed from the admin console's work queue screen. Instead, the admin console's automations screen now has an Actions menu item to reset all onscreen automations.
 
-26. The assembly editor has a new setting (in the Settings menu at the top right) that controls the scroll speed of the diagram when modules and wires are dragged.  The default speed of 1 is now slower than the previous speed of 3.
+26. When exporting automations, unneeded and potentially voluminous rows in the database related to the automation's execution data are no longer included in the export.
 
-27. When automations are imported, if a new automation is being created then copies of all trigger and action settings are now made instead of the imported automation referring to the original trigger and action settings.
+27. In the admin console's User Roles screen, setting the default role is now performed by simply checking a role in the list, rather than updating a role in its details dialog.
 
-28. The Account Data, Two-Way Sync Data, and Automation Data screens in the automation editor no longer perform fuzzy matches when searching for column data.  Instead exact case-insensitive matching is now performed by default.  To perform wildcard matching, use asterisks in the search text.  These changes were made to improve performance.
+28. Fixed an issue where the system's pruning logic for dangling webhook registrations with other systems would sometimes incorrectly prune valid webhook registrations depending on the format of the registered URL. This was happening with Calendly webhooks in particlar.
 
-29. When the system executes scheduled polling automations, it now waits a random period of time up to 15 seconds before actually placing the automation into the work queue.  This is to handle systems with many hundreds of polling automations, where the placing of them into the work queue was placing a high load on the system, especially the database.
-
-30. Fixed automation history so it won't show a status of "Queued for execution" when the automation really isn't in the work queue but rather was put into the queue and then was never executed, typically as a result of a system reboot.  In this case the history will show a status of "Queued but not executed".
-
-31. When editing an automation, if an action displayed an error about having unmapped fields and was deleted, the editor now allows the automation to be saved (assuming no other problems remain) rather than displaying an error message about an action having missing field mappings.
-
-32. Worked around a UI framework bug in the automation editor that would cause the list of action field mappings to not be fully scrollable, instead it would infinitely scroll on the same fields when about halfway down the list.  The problem only occurred when configuring actions that had lots of fields dynamically fetched via the "Fetch data fields..." button.
-
-33. The automation history screens (not the graphical history) have a right-click context menu option to export the viewed data as a CSV file.
-
-34. The top-level automation history screen has a new right-click context menu option to export the viewed data plus the related data rows (that would be accessed in the next drill-down screen) as a CSV file.
-
-35. In the automation builder, when using the "find items mapped to this" functionality (by right-clicking on triggers and actions) the editor now shows navigation buttons to select each mapped item and to automatically scroll it into view.
-
-36. When automations are imported in the automation editor's dashboard, if a folder is selected the imported automations will be placed into that folder.
-
-37. The Data Rows - Loop and Data Rows - Conditional Loop modules now have a delay setting to pause for a specified number of milliseconds between iterations.  The reason for adding is for embedded HTTP modules where too many iterations too quickly can cause API rate limit errors.
-
-38. Extensive caching is now performed by the server to optimize performance and reduce database load.
-
-39. When using the Delete All functionality in the Account Data and Automation Data screens in the automation editor, the delete confirmation dialog now requires doing a long-press of the button in order to confirm the delete b/c it is a destructive delete that cannot be undone.
-
-40. The Collector "dump items from bucket" action now dumps items in the order they were stored.
-
-41. There is a new "Copy step number" right-click context menu option when clicking on items in automation editor diagrams, both when editing automations and when viewing the graphical automation history.  This is useful when needing to search automation history to find where a certain conditional path is taken.  
+29. Added a logo.dev integration that returns a PNG logo image URL for the specified domain.

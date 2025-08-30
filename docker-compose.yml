@@ -64,9 +64,8 @@ services:
           - APIANT_MYSQL_DATABASE=APIANT
           
           # Adjust based on the available server memory, minus what is configured for Tomcat.
-          # On a 16GB server, generally allocate 14GB for Tomcat and 1GB to 1.5GB for MySQL
-          # The minimum allowed value is 134217728, lower values will have no effect
-          - APIANT_MYSQL_INNODB_BUFFER_POOL_SIZE_BYTES=512000000          
+          # On a 16GB server, generally allocate 14GB for Tomcat and 1GB to 2GB for MySQL
+          - APIANT_MYSQL_INNODB_BUFFER_POOL_SIZE_GB=1
       # ----------------------------------------------------------------------------------------------------------------------
       
       # ----------------------------------------------------------------------------------------------------------------------
@@ -87,9 +86,16 @@ services:
           # The domain and optional port to reach the server.  Must include http:// or https:// e.g. https://mydomain.com
           # The default of http://localhost is only suitable when running the system on the same machine as the browser, e.g. your laptop
           - APIANT_DOMAIN=http://localhost
+
+          # The domain name to use for the jsessionid cookie
+          - APIANT_COOKIE_DOMAIN=localhost
+
           # If not using the included HAProxy w/ SSL, comment out the above line and uncomment the following line
           # Port 8080 is the Tomcat port exposed towards the bottom of this file
           #- APIANT_DOMAIN=http://localhost:8080
+          
+          # If true, the system will not perform processing (e.g. automations) 
+          - APIANT_IS_ALL_PROCESSING_SUPPRESSED=false
       # ----------------------------------------------------------------------------------------------------------------------
 
       # ----------------------------------------------------------------------------------------------------------------------
@@ -132,6 +138,9 @@ services:
           
           # The sys admin's e-mail address.  Will receive system alert emails.
           - APIANT_ADMIN_EMAIL=          
+          
+          # The sys admin's alert e-mail address, typically to a SMS gateway address
+          - APIANT_ADMIN_EMAIL_ALERT=          
       # ----------------------------------------------------------------------------------------------------------------------
       
       # ----------------------------------------------------------------------------------------------------------------------
@@ -173,27 +182,12 @@ services:
           - APIANT_PROXY_USERNAME=
           - APIANT_PROXY_PASSWORD=
           
-          # If true, the browser will use Tomcat ports 8080 or 8443 for websocket connections
-          # If false, no Tomcat port number will be specified in the URL
-          - APIANT_DO_WEBSOCKETS_CONNECT_TO_TOMCAT=false
-          
           # True enables debug output into tomcat.log
           - APIANT_LOGGING_IS_DEBUG_OUTPUT_ENABLED=false
           
           # The maximum amount of data logged into any single automation or batch job log file
           # Ignored if APIANT_IS_WRITING_LOGS_TO_STDOUT is true 
           - APIANT_LOGGING_MAX_LOGFILE_SIZE_MB=250
-          
-          # Configure to store generated automation & batch job logs in Amazon S3
-          # Ignored if APIANT_IS_WRITING_LOGS_TO_STDOUT is true 
-          - APIANT_AMAZON_S3_ACCESS_KEY=
-          - APIANT_AMAZON_S3_SECRET_KEY=
-          # S3 Region, e.g. us-west-2
-          - APIANT_AMAZON_S3_REGION=
-          - APIANT_AMAZON_S3_BUCKET=
-          
-          # The maximum number of concurrent HTTP connections
-          - APIANT_MAX_HTTP_CONNECTIONS=500
           
           # The maximum amount of data in MB that can be loaded from HTTP responses, -1 for infinite
           - APIANT_MAX_HTTP_DATA_MB=100
@@ -204,6 +198,12 @@ services:
           
           # The number of seconds to wait for a socket response before timing out, zero for infinite
           - APIANT_SOCKET_TIMEOUT_SECONDS=3600
+          
+          # The max number of concurrent connections. Set to zero to disable the HTTP connection pool
+          APIANT_CONNECTION_POOL_MAX_TOTAL_CONNECTIONS = 500
+          
+          # The max number of concurrent connections per host. Ignored if connectionPoolMaxTotalConnections is zero
+          APIANT_CONNECTION_POOL_MAX_CONNECTIONS_PER_HOST = 100
           
           # If true, new accounts can be created
           # Ignored if SSO (Single Sign-On) is enabled
@@ -275,12 +275,6 @@ services:
           # Set to zero for no maximum, logs will be retained forever
           # Set to -1 to turn off all automation logging
           - APIANT_MAX_BATCH_JOB_LOG_AGE_DAYS=90
-          
-          # A single message queue is used to receive all inbound webhooks as soon as they are received
-          # Then these messages are read off this single queue and routed to individual queues for automations
-          # Each automation has its own message queue
-          # This setting controls how many routing threads are used to route webhooks from the received queue to the automation queues
-          - APIANT_ACTIVEMQ_MAX_ROUTING_THREADS=25
           
           # A single message queue is used to receive all inbound webhooks as soon as they are received
           # Then these messages are read off this single queue and routed to individual queues for automations
@@ -370,7 +364,7 @@ services:
           - APIANT_PURGE_CLOSED_ACCOUNTS_AFTER_DAYS=-1
           
           # If true, the editor web pages won't display the .html extension in the browser URL
-          - APIANT_IS_REMOVING_HTML_EXTENSION=false
+          - APIANT_IS_REMOVING_HTML_EXTENSION=true
           
           # If the error message returned by an automation's action when processing a trigger data row contains the specified text, the
           # trigger data row will be retried up to 3 times in 5, 10, and 15 minute intervals.
@@ -402,7 +396,6 @@ services:
     expose:
         - 8080
     volumes:
-      - /home/data/apiant/appActiveMQ:/usr/local/tomcat/webapps/apiant/appActiveMQ
       - /home/data/apiant/appHazelcast:/usr/local/tomcat/webapps/apiant/appHazelcast
       - /home/data/apiant/appLogs:/usr/local/tomcat/webapps/apiant/appLogs
       - /home/data/apiant/appModules:/usr/local/tomcat/webapps/apiant/appLucene
