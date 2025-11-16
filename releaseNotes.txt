@@ -1,57 +1,55 @@
-1. The "extract phone number" action now runs much faster in automations due to using a native Java library instead of JavaScript.
+1. The system keyvault UI now has a search entry field to find keyvault items by name.
 
-2. The automation versions popover now includes copy icons to copy the version description text to the system clipboard.
+2. Automation dashboard menus to sort the automation list and to import automations no longer open when the account menu is open and items within the account menu are moused over which lie directly above the dashboard menus.
 
-3. Fixed an issue where tooltips would sometimes be left onscreen after closing the action settings dialog in the automation editor.
+3. Fixed an issue where the Switch Account dialog wasn't highlighting linked parent accounts in blue.
 
-4. In the automation editor's dashboard, if a search is performed and then the refresh button is clicked and no automations are found, the search query field now remains visible.
+4. The system now supports the development of MCP (model context protocol) tool automations that AI clients like Claude Desktop can invoke. See https://info.apiant.com/mcp-tools
 
-5. As an anti-flood measure, fatal alerts to the sysadmin (typically sent via SMS) are now limited to once per 10 minutes.
+5. Fixed an issue when editing an automation where if a trigger or action was swapped with another via "replace" functionality, if any of that item's output fields were used by any action "test data" the references to the fields were not updated, causing an error when the automation was saved.
 
-6. Fixed an issue that could cause webhooks to not be delivered to a new account.
+6. When adding an instant (webhook) trigger in the automation editor, the editor no longer immediately runs the configuration logic. Instead the Configure Webhook button must be clicked. This change was made in case a different connected account needs to be selected first before configuring the webhook.
 
-7. The automation editor's dashboard has a new Group menu option to revert all selected automation back to their previous version. The menu option only appears for accounts having the "Deploy Automations" permission. Automation names are not versioned.
+7. The "Key group" field in Lookup table actions now defaults its value to "temp_", to indicate temporary database storage.
 
-8. Fixed a null pointer error that could occur when transactions were retried.
+8. Fixed the logging of newer HTTP transactions that contain the equivalent curl command such that the curl command will now include any payload sent when PUT or PATCH transactions are performed.
 
-9. Accounts can now be configured to use multi-factor authentication via the Manage Account menu item. When first enabled, the user will need to scan a QR code into Google Authenticator or another TOTP app on their phone and enter the displayed one-time code. Thereafter, the one-time code displayed by their TOTP app will need to be entered whenever they sign in to their account.
+9. Lookup table actions that store data now support a keygroup prefix of "temp180_" which specifies that the data will be purged from the database after 180 days.
 
-10. Fixed an issue where internal message queues that route webhooks would continually duplicate any unprocessed webhooks at the scheduled time the system checks for unprocessed webhooks in the database, by default at the bottom of every hour. The duplication had a side effect of slowing down the processing of webhooks when large numbers of unprocessed webhooks existed in the database.
+10. When saving action assemblies, the throttle settings have a new scope entry field. If empty, the throttle is scoped to the individual action and app connection.  If not empty, other actions in the same app having the same app connection and the same entered scope will share the throttle. An example of using a scope is the HubSpot API, which has a different rate limit for their search API. Multiple 'find' actions can all use the search API and share the same throttle scope to remain under the search API's rate limit.
 
-11. Fixed an issue where the browser would sometimes prompt to store a password when the UI loaded and the account was already signed in.
+11. The existing Collector app has been deprecated and replaced with a new version that stores its items no longer than 90 days.
 
-12. When an automation having an instant trigger is reset, the system's internal in-memory queue of received webhooks is now cleared.
+12. In action field mappings, searching for multiple words will now match any matching field names.
 
-13. The performance of publishing automations from a dev server to a production server has been greatly improved. A test case that originally took over 20 minutes to complete now takes less than 3 minutes.
+13. In action field mappings, if the search field has focus and contains text, when any field mapping is moused over pressing Command-A on Mac (or Ctrl-A on Windows) will now select all text in the search field rather than doing nothing.
 
-14. The performance of deploying automations that contain subroutines has been greatly improved.  A test case that originally took over 4 minutes to complete now takes 20 seconds.
+14. Increased Hazelcast timeout settings to try to avoid rare heartbeat timeout exceptions that result in having to reboot the system.
 
-15. Fixed an issue where in the automation dashboard if the checkbox to select all automations was checked when lots of automations existed, the checkboxes would briefly appear blue before switching to the checked state.
+15. The Form Designer now displays a blue vertical line to the left of all Line Containers, to help them visually stand out in form designs.
 
-16. Fixed a java.lang.IllegalAccessError exception that could occur in the Data Streams - Join Nodes module when running on the server.
+16. The Form Designer now includes a toggle switch UI control.
 
-17. Fixed a UI issue that would cause tooltips to not appear in some cases.
+17. Fixed an issue where after previewing form designs and toggling the light/dark mode switch, sometimes the automation editor's UI controls would inherit the last selected light/dark theme.
 
-18. The admin console now has a screen to manage the license key and view its provided functionality and allotments.
+18. Improved drag-drop in the form designer so that when dragging Line Containers over existing Line Containers in the design, a drop space is more reliably created between them.
 
-19. The assembly version comparison dialog for code changes within inline JSP/PHP code is now themed when the browser is in dark mode.
+19. The automation editor will now display an error when attempting to save an automation that has mangled XML, which very rarely happens for unknown reasons. Eventually we hope to track down what causes the XML from becoming mangled in the first place.
 
-20. Improved UI horzizontal and vertical splitter controls so they more reliably unhighlight when the mouse pointer moves away from them.
+20. In automation editor action settings, field mapping expand icons now only appear when fields are moused over.
 
-21. The task history dialog's bar chart now has colored bars when in dark mode, to make the bars more visible.
+21. Fixed the Email module such that extra line breaks are not sent in the body of HTML emails.
 
-22. The automation editor's top right menu labels now respond to the mouse accurately in their highlighting, to avoid multiple items being highlighted when the mouse is moved quickly.
+22. Fixed an issue where if any automation had many transactions to be auto-retried at the same time, only a handful would actually end up being retried.
 
-23. After saving a subroutine in the automation editor, the subroutine catalog is now displayed instead of an empty diagram.
+23. Automation retries now appear in the lower-level automation history data rows screen within the card for each transaction, rather than creating new cards at upper level automation history screen.
 
-24. The admin console's work queue screen now filters executing automations to the selected tenant, when the "all tenants" checkbox at the top of the screen is unchecked.
+24. When manually halting an automation, all queued processing for the automation, e.g. retries, is now cancelled and removed from the work queue.
 
-25. The Reset MD5 Hash Automations button has been removed from the admin console's work queue screen. Instead, the admin console's automations screen now has an Actions menu item to reset all onscreen automations.
+25. UI tweaks have been made to most screens in the Admin Console, mainly to move button functionality to popup menus.
 
-26. When exporting automations, unneeded and potentially voluminous rows in the database related to the automation's execution data are no longer included in the export.
+26. In the admin console, the webhook log and protocol logs are now searchable. The log viewer is restricted to 5,000 lines of content to avoid swamping the browser.
 
-27. In the admin console's User Roles screen, setting the default role is now performed by simply checking a role in the list, rather than updating a role in its details dialog.
+27. Fixed network communication errors that would occur in Safari on iOS devices.
 
-28. Fixed an issue where the system's pruning logic for dangling webhook registrations with other systems would sometimes incorrectly prune valid webhook registrations depending on the format of the registered URL. This was happening with Calendly webhooks in particlar.
-
-29. Added a logo.dev integration that returns a PNG logo image URL for the specified domain.
+28. Search results from the assembly editor's catalog can now be exported as a CSV file.

@@ -367,12 +367,12 @@ services:
           - APIANT_IS_REMOVING_HTML_EXTENSION=true
           
           # If the error message returned by an automation's action when processing a trigger data row contains the specified text, the
-          # trigger data row will be retried up to 3 times in 5, 10, and 15 minute intervals.
+          # trigger data row will be auto-retried.
           # If the automation error message contains the text (case insensitive), it is considered a match.
           # Separate errors with a pipe "|"
           # The baseline system's config file contains all the entries below by default
           # To disable retries and remove the default values, you must enter a single value that is junk and won't match any error
-          - APIANT_RETRYABLE_AUTOMATION_ERRORS=Bad Gateway|Communications link failure|Connection has been closed|Connection is closed|Connection reset|Internal Server Error|Problems while creating connection to|Received error 5|Remote host closed connection during handshake|SSL peer shut down incorrectly|Timed out
+          - APIANT_RETRYABLE_AUTOMATION_ERRORS=Bad Gateway|Communications link failure|Connection has been closed|Connection is closed|Connection reset|Connection refused|Could not obtain a mutex lock to refresh the OAuth access token|GATEWAY_TIMEOUT|Internal Server Error|Problems while creating connection to|Received error 429 API RATE LIMIT EXCEEDED|Received error 5|Remote host closed connection during handshake|SSL peer shut down incorrectly|Timed out
           
           # By default if an automation receives a 401 unauthorized error the automation is turned off and alert emails are sent.
           # Some API's return an 401 error code for errors other than the credentials being unauthorized.
