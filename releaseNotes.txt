@@ -1,55 +1,27 @@
-1. The system keyvault UI now has a search entry field to find keyvault items by name.
+1. The Manage Account dialog window is now scrollable if its content is taller than the available browser window height.
 
-2. Automation dashboard menus to sort the automation list and to import automations no longer open when the account menu is open and items within the account menu are moused over which lie directly above the dashboard menus.
+2. The Account Associations dialog now lists all active accounts rather than just linkable accounts.
 
-3. Fixed an issue where the Switch Account dialog wasn't highlighting linked parent accounts in blue.
+3. In the admin console's dialog to manage accounts, functionality accessed via hyperlinks such as assigning roles has been moved to an action popup menu.
 
-4. The system now supports the development of MCP (model context protocol) tool automations that AI clients like Claude Desktop can invoke. See https://info.apiant.com/mcp-tools
+4. The layout of automation diagram content has been relaxed a bit so that text wraps less than before.
 
-5. Fixed an issue when editing an automation where if a trigger or action was swapped with another via "replace" functionality, if any of that item's output fields were used by any action "test data" the references to the fields were not updated, causing an error when the automation was saved.
+5. Action popup menus are now tinted and have a shadow to help them stand out against white backgrounds in light mode.
 
-6. When adding an instant (webhook) trigger in the automation editor, the editor no longer immediately runs the configuration logic. Instead the Configure Webhook button must be clicked. This change was made in case a different connected account needs to be selected first before configuring the webhook.
+6. Improved the performance of searches in webhook logs from the admin console.
 
-7. The "Key group" field in Lookup table actions now defaults its value to "temp_", to indicate temporary database storage.
+7. Action assemblies can now have dynamic input field names that begin with spaces or numbers.
 
-8. Fixed the logging of newer HTTP transactions that contain the equivalent curl command such that the curl command will now include any payload sent when PUT or PATCH transactions are performed.
+8. Fixed an error that would occur in the admin console when searching for accounts to associate with another account.
 
-9. Lookup table actions that store data now support a keygroup prefix of "temp180_" which specifies that the data will be purged from the database after 180 days.
+9. Search logic in the Switch Account dialog has been changed so that when a single word is entered, that phrase is now searched in any portion of the first and last name, rather than matching only from the beginning of them.
 
-10. When saving action assemblies, the throttle settings have a new scope entry field. If empty, the throttle is scoped to the individual action and app connection.  If not empty, other actions in the same app having the same app connection and the same entered scope will share the throttle. An example of using a scope is the HubSpot API, which has a different rate limit for their search API. Multiple 'find' actions can all use the search API and share the same throttle scope to remain under the search API's rate limit.
+10. Text is now larger within module windows in the assembly editor.
 
-11. The existing Collector app has been deprecated and replaced with a new version that stores its items no longer than 90 days.
+11. Improved the performance of the Transform Data "count array elements" action for large arrays.
 
-12. In action field mappings, searching for multiple words will now match any matching field names.
+12. Made some significant performance improvements in the automation execution engine when processing action field mappings consisting of many thousands of array elements.
 
-13. In action field mappings, if the search field has focus and contains text, when any field mapping is moused over pressing Command-A on Mac (or Ctrl-A on Windows) will now select all text in the search field rather than doing nothing.
+13. Fixed the Date Time "every weekday at" trigger so the automation is scheduled correctly.
 
-14. Increased Hazelcast timeout settings to try to avoid rare heartbeat timeout exceptions that result in having to reboot the system.
-
-15. The Form Designer now displays a blue vertical line to the left of all Line Containers, to help them visually stand out in form designs.
-
-16. The Form Designer now includes a toggle switch UI control.
-
-17. Fixed an issue where after previewing form designs and toggling the light/dark mode switch, sometimes the automation editor's UI controls would inherit the last selected light/dark theme.
-
-18. Improved drag-drop in the form designer so that when dragging Line Containers over existing Line Containers in the design, a drop space is more reliably created between them.
-
-19. The automation editor will now display an error when attempting to save an automation that has mangled XML, which very rarely happens for unknown reasons. Eventually we hope to track down what causes the XML from becoming mangled in the first place.
-
-20. In automation editor action settings, field mapping expand icons now only appear when fields are moused over.
-
-21. Fixed the Email module such that extra line breaks are not sent in the body of HTML emails.
-
-22. Fixed an issue where if any automation had many transactions to be auto-retried at the same time, only a handful would actually end up being retried.
-
-23. Automation retries now appear in the lower-level automation history data rows screen within the card for each transaction, rather than creating new cards at upper level automation history screen.
-
-24. When manually halting an automation, all queued processing for the automation, e.g. retries, is now cancelled and removed from the work queue.
-
-25. UI tweaks have been made to most screens in the Admin Console, mainly to move button functionality to popup menus.
-
-26. In the admin console, the webhook log and protocol logs are now searchable. The log viewer is restricted to 5,000 lines of content to avoid swamping the browser.
-
-27. Fixed network communication errors that would occur in Safari on iOS devices.
-
-28. Search results from the assembly editor's catalog can now be exported as a CSV file.
+14. Fixed an issue where clicking within input/output data popups in automation visual history diagrams would sometimes randomly close the popup instead of allowing text to be selected.
