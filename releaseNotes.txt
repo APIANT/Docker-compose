@@ -1,27 +1,23 @@
-1. The Manage Account dialog window is now scrollable if its content is taller than the available browser window height.
+1. Fixed an issue that prevented results from being received from the automation editor's field mapping AI assistant.
 
-2. The Account Associations dialog now lists all active accounts rather than just linkable accounts.
+2. Step notes within automation diagrams are now the same width as app tile label text, so note text doesn't potentially overlay other diagram elements.
 
-3. In the admin console's dialog to manage accounts, functionality accessed via hyperlinks such as assigning roles has been moved to an action popup menu.
+3. App tile label text in automation diagrams is now narrower within iterator loops so it no longer overlays iterator loop lines.
 
-4. The layout of automation diagram content has been relaxed a bit so that text wraps less than before.
+4. Fixed an issue that could cause a webhook payload to be processed twice if the payload was received before the 30th minute of an hour and if the automation was still processing the payload at the 30th minute of the hour.
 
-5. Action popup menus are now tinted and have a shadow to help them stand out against white backgrounds in light mode.
+5. The recently added webhook log search functionality in the admin console has been fixed so that data within multi-line payloads is now returned in search results.
 
-6. Improved the performance of searches in webhook logs from the admin console.
+6. In the automation editor dashboard, implementation searches having underscore characters now return accurate matching results.
 
-7. Action assemblies can now have dynamic input field names that begin with spaces or numbers.
+7. Webhook payloads are no longer retained in memory while webhooks are queued awaiting processing. Instead the payloads are now only fetched from the database during the last phase when webhook automations are being prepared to be executed, to reduce the system's RAM usage.
 
-8. Fixed an error that would occur in the admin console when searching for accounts to associate with another account.
+8. Changed the code that copies data to the system clipboard, to try to avoid rare occurrences where the green success message appears at the top of the screen but the data wasn't in fact copied to the system clipboard.
 
-9. Search logic in the Switch Account dialog has been changed so that when a single word is entered, that phrase is now searched in any portion of the first and last name, rather than matching only from the beginning of them.
+9. Javadoc for the VTD-XML wrappers is now fully commented, rather than just listing out method names and arguments.
 
-10. Text is now larger within module windows in the assembly editor.
+10. On a development system, the dialog to publish content to production will now disable the publish button when no tenant is selected.
 
-11. Improved the performance of the Transform Data "count array elements" action for large arrays.
+11. The automation editor's diagram zoom controls now includes a toggle to switch between wide and narrow modes, which increases/decreases the width of conditional branches and loops. The mode is initially set depending on screen resolution.
 
-12. Made some significant performance improvements in the automation execution engine when processing action field mappings consisting of many thousands of array elements.
-
-13. Fixed the Date Time "every weekday at" trigger so the automation is scheduled correctly.
-
-14. Fixed an issue where clicking within input/output data popups in automation visual history diagrams would sometimes randomly close the popup instead of allowing text to be selected.
+12. The assembly editor now includes an AI assistant that can build assemblies all on its own. Assemblies it can build include connection assemblies using common auth techniques like OAuth v2.0 and API keys, polling trigger assemblies for "new items" and "new or updated items", and common CRUD action assemblies to add, update, get, delete, find, and list items. Trigger and action assembly generation includes the use of commonly used settting UI controls via Parameter modules. Batch mode is also supported, where multiple triggers and actions are built in a batch. The main limitations are no support for custom fields or instant webhook triggers. The Assembly Assistant is accessible from a new option under the "More" menu at the top right of the assembly editor. See https://info.apiant.com/ai-assembly-assistant
