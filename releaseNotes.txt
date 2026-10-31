@@ -1,7 +1,3 @@
-1. Fix an infinite recursion that would happen if the automation log filesystem became full.
+1. Fixed a bug where saving an automation as a copy and then editing it in the same session could leave the copy sharing assembly instances with the original, risking cross-corruption between the two automations.
 
-2. The slider UI control now displays the current value next to its text label.
-
-3. Fixed an issue where system apps were being included when considering max connections in subscription and license limits.
-
-4. Many misc. fixes with the new mcp layer.
+2. AI clients connect with one address and nothing to install. Paste https://<your host>/mcp into Claude, ChatGPT, Cursor or any MCP client; the connection serves three tools and delivers APIANT's build guidance itself. The Claude Code plugin is retired: the editor menu item is now "Connect your AI client", available to every user, and the old plugin download is removed.
