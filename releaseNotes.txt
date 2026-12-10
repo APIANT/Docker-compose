@@ -1,3 +1,5 @@
-1. Fixed a bug where saving an automation as a copy and then editing it in the same session could leave the copy sharing assembly instances with the original, risking cross-corruption between the two automations.
+1. When a multi-word search for triggers and actions finds no exact match, it now shows operations that match any of the words, so a search like "delay wait pause" finds the Pause actions.
 
-2. AI clients connect with one address and nothing to install. Paste https://<your host>/mcp into Claude, ChatGPT, Cursor or any MCP client; the connection serves three tools and delivers APIANT's build guidance itself. The Claude Code plugin is retired: the editor menu item is now "Connect your AI client", available to every user, and the old plugin download is removed.
+2. Hardened security (appAPI).
+
+3. Fixed mcp auth for docker containers due to a missing file.
