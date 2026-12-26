@@ -1,5 +1,5 @@
-1. When a multi-word search for triggers and actions finds no exact match, it now shows operations that match any of the words, so a search like "delay wait pause" finds the Pause actions.
+1. Fixed the admin console so it loads the full system config after sign-in.
 
-2. Hardened security (appAPI).
+2. Fixed the "Halt data row processing" action so that if a webhook row is being processed then it won't be continually retried every 30 minutes.
 
-3. Fixed mcp auth for docker containers due to a missing file.
+3. Updated time zone rules to the latest version.
